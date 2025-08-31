@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Madam Gari Birthday 🤗</title>
+    <style>
+      body, html{
+        margin: 0; padding: 0; height: 100%;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: url('https://www.dropbox.com/scl/fi/p3ykpk1g7xkdoxfhqhjud/imp.jpg?rlkey=jfweyevhyrkubpbydeb4bc75n&st=tfks7jd1&dl=1') center/cover no-repeat fixed;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .container{
+        position: relative;
+        height: 100vh;
+        width: 100vw;
+        background: url('https://www.dropbox.com/scl/fi/p3ykpk1g7xkdoxfhqhjud/imp.jpg?rlkey=jfweyevhyrkubpbydeb4bc75n&st=e9fguxy0&dl=1') center center/cover no-repeat fixed;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #fff;
+        transition: background 2s ease;
+        overflow: hidden;
+      }
+
+      .container.bright{
+        background: rgba(255, 255, 255, 0.3);
+        color: #333;
+      }
+      
+      button{
+        align-self: center;
+        height: 48px;
+        margin-top: 20px;
+        padding: 10px 30px;
+        font-size: 1.2em;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 8px;
+        border: none;
+        box-sizing: border-box;
+        transition: background-color 0.3 ease;
+        z-index: 50;
+      }
+
+      button:hover:not(:disabled){
+        background-color: #666;
+        color: white;
+      }
+      button:disabled{
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .message{
+        font-size: 3em;
+        font-weight: 600;
+        user-select: none;
+        letter-spacing: 0.1em;
+        transition: all 1s ease;
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        gap: 1em;
+        color: #fff;
+        font-family: 'Dancing Script', cursive;
+        font-weight: 700; 
+      }
+
+      .message span{
+        display: inline-block;
+        user-select: none;
+      }
+      .left-move{
+        justify-content: flex-start !important;
+      }
+      .right-move{
+        justify-content: flex-end !important;
+      }
+      .message.bright{
+        color: #fff;
+      }
+      .sub-message{
+        margin-top: 10px;
+        font-size: 1.2em;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        user-select: none;
+        color: #fff;
+      }
+
+      .bulbs{
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        top: 0; left: 0;
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 20px 40px;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+        z-index: 100;
+      }
+      .bulbs.visible{
+        opacity: 1;
+      }
+      .bulb{
+        width: 40px;
+        height: 70px;
+        background: #d84c4c;
+        border-radius: 20px 20px 15px 15px;
+        box-shadow: 0 0 10px 3px;
+        position: relative;
+        animation: bulb-glow 2s infinite alternate;
+      }
+      .bulb::after{
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        width: 6px;
+        height: 10px;
+        background: #b38612;
+        transform: translateX(-50%);
+        border-radius: 1px;
+      }
+
+      @keyframes bulb-glow{
+        0% { box-shadow: 0 0 5px 1px #f2d75d; }
+        100% { box-shadow: 0 0 15px 6px #f8d55a; }
+      }
+
+      .ribbons {
+      position: fixed;
+      width: 100vw;
+      min-height: 160px;
+      height: auto;
+      pointer-events: auto;
+      top: 0;
+      left: 0;
+      opacity: 1;
+      transition: opacity 1s ease;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      overflow: visible;
+    }
+    .ribbons.visible {
+      opacity: 1;
+    }
+    .ribbons svg {
+      width: 100%;
+      height: 200px;
+      display: block;      
+      user-select: none;
+    }
+    #ribbons-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3em;
+      text-align: center;
+      color: #fff;
+      margin: 10px 0 0 0;
+      user-select: none;
+      z-index: 15;
+      white-space: normal;
+      max-height: 180px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 10px;
+    }
+      #btn4{
+        position: fixed !important;
+        bottom: 40px !important;
+        left: 50% !important;
+        transform: translateX(-50%);
+        z-index: 120 !important;
+      }
+
+      #cake-frame{
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        padding-top: 80px;
+        box-sizing: border-box;
+        text-align: center;
+        user-select: none;
+        overflow: visible;
+        color: #fff;
+      }
+
+      .cake-container{
+        position: relative;
+        width: 300px;
+        height: auto;
+        margin: auto;
+        z-index: 20;
+        user-select: none;
+      }
+      #cake-before, #cake-animation, #cake-after{
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-top: 60px;
+        user-select: none;
+      }
+      #cake-animation{
+        display: none;
+        max-width: 300px;
+      }
+
+      .balloons{
+        position: absolute;
+        top: 0; left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: auto;
+        overflow: visible;
+        z-index: 15;
+        user-select: none;
+      }
+      .balloon{
+        position: absolute;
+        width: 50px;
+        height: 70px;
+        background: radial-gradient(circle at 20% 25%, #ff6b6b, #bd3131);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        cursor: pointer;
+        box-shadow: inset 0 10px 10px rgba(255, 255, 255, 0.25);
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        transition: transform 0.3s ease;
+        user-select: none;
+        filter: drop-shadow(0 3px 1px rgba(0,0,0,0.2));
+      }
+      .balloon::after{
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        width: 6px;
+        height: 20px;
+        background: #7a2a2a;
+        left: 50%;
+        margin-left: -3px;
+        border-radius: 2px;
+      }
+      .balloon.pop{
+        transform: scale(0) rotate(45deg);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+      }
+
+      .confetti-container{
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        top: 0; left: 0;
+        pointer-events: none;
+        z-index: 30;
+      }
+      .confetti{
+        position: absolute;
+        width: 8px;
+        height: 14px;
+        background: red;
+        opacity: 0.9;
+        animation: confetti-fall linear forwards;
+      }
+
+      .confetti.red{background: #f94144;}
+      .confetti.orange{background: #f3733c;}
+      .confetti.yellow{background: #f9c74f;}
+      .confetti.green{background: #90be6d;}
+      .confetti.blue{background: #577590;}
+      .confetti.purple{background: #9d4edd;}
+
+      @keyframes confetti-fall{
+        0%{
+          opacity: 1;
+          transform: translateY(-20px) rotate(0deg);
+        }
+        100%{
+          opacity: 0;
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+
+      .final-text{
+        font-family: 'Dancing Script', cursive;
+        position: absolute;
+        bottom: 15vh;
+        width: 100%;
+        font-size: 2.2em;
+        text-align: center;
+        color: #fff;
+        font-weight: 700;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+        z-index: 40;
+      }
+      .final-text.visible{
+        opacity:1;
+      }
+
+      #balloon-counter{
+        text-align: center;
+        font-size: 1.3em;
+        margin-top: 15px;
+        color: #fff;
+        font-weight: 600;
+        user-select: none;
+        z-index: 25;
+        position: relative;
+      }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet"/>
+  </head>
+  <body>
+    <div class="container" id="container">
+
+      <div id="frame1" class="frame" style="display: flex; color: #000;">
+        <div class="message">Madammm jii.. Mee important day lo oka 2 mins naku iste.. Nen edo try chesindi choopista..!🙂‍↕️</div>
+        <button id="btn1">OK!</button>
+      </div>
+
+      <div id="frame2" class="frame" style="display: none; color: #000;">
+        <div class="message">Emaina cheekati gaa unnattu anipistunda..🤨</div>
+        <button id="btn2">HAA!</button>
+      </div>
+
+      <div id="frame3" class="frame" style="display: none; color: #000;">
+        <div class="message" style="color: #333;">Lights esa ipud ok na.. Only lights saripoleda emaina decorate cheddamm</div>
+        <div class="sub-message" style="color: #333;">Ikkada click chey</div>
+        <button id="btn3">OK!</button>
+        <div class="bulbs visible" id="bulbs-container" style="pointer-events: none;">
+          <div class="bulb"></div>
+          <div class="bulb"></div>
+        </div>
+      </div>
+
+      <div class="ribbons" id="ribbons-container" style="display: none;">
+        <svg width="100vw" height="160px" viewBox="0 0 1000 160" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40, 60 Q500,10 960,60" stroke="#A47149" stroke-width="4" fill="none"/>
+          <path d="M40,120 Q500,50 960,120" stroke="#A47179" stroke-width="4" fill="none"/>
+
+          <g fill-rule="evenodd">
+            <polygon points="50,44,60,79,70,44" fill="#89B3E8"/>
+            <polygon points="95,52 105,87 115,52" fill="#FCD0D3"/>
+            <polygon points="140,38 150,73 160,38" fill="#89B3E8"/>
+            <polygon points="185,52 195,87 205,52" fill="#FCD0D3"/>
+            <polygon points="230,39 240,74 250,39" fill="#89B3E8"/>
+            <polygon points="275,52 285,87 295,52" fill="#FCD0D3"/>
+            <polygon points="320,39 330,74 340,39" fill="#89B3E8"/>
+            <polygon points="365,52 375,87 385,52" fill="#FCD0D3"/>
+            <polygon points="410,39 420,74 430,39" fill="#89B3E8"/>
+            <polygon points="455,52 465,87 475,52" fill="#FCD0D3"/>
+            <polygon points="500,39 510,74 520,39" fill="#89B3E8"/>
+            <polygon points="545,52 555,87 565,52" fill="#FCD0D3"/>
+            <polygon points="590,39 600,74 610,39" fill="#89B3E8"/>
+            <polygon points="635,52 645,87 655,52" fill="#FCD0D3"/>
+            <polygon points="680,39 690,74 700,39" fill="#89B3E8"/>
+            <polygon points="725,52 735,87 745,52" fill="#FCD0D3"/>
+            <polygon points="770,39 780,74 790,39" fill="#89B3E8"/>
+            <polygon points="815,52 825,87 835,52" fill="#FCD0D3"/>
+            <polygon points="860,39 870,74 880,39" fill="#89B3E8"/>
+            <polygon points="905,52 915,87 925,52" fill="#FCD0D3"/>
+            <polygon points="950,36 960,71 970,36" fill="#89B3E8"/>
+            <polygon points="995,51 1005,86 1015,51" fill="#FCD0D3"/>
+          </g>
+
+          <g fill-rule="evenodd">
+            <polygon points="50,104 60,139 70,104" fill="#FCD0D3"/>
+            <polygon points="95,92 105,127 115,92" fill="#89B3E8"/>
+            <polygon points="140,106 150,141 160,106" fill="#FCD0D3"/>
+            <polygon points="185,92 195,127 205,92" fill="#89B3E8"/>
+            <polygon points="230,105 240,140 250,105" fill="#FCD0D3"/>
+            <polygon points="275,91 285,126 295,91" fill="#89B3E8"/>
+            <polygon points="320,105 330,140 340,105" fill="#FCD0D3"/>
+            <polygon points="365,91 375,126 385,91" fill="#89B3E8"/>
+            <polygon points="410,105 420,140 430,105" fill="#FCD0D3"/>
+            <polygon points="455,91 465,126 475,91" fill="#89B3E8"/>
+            <polygon points="500,105 510,140 520,105" fill="#FCD0D3"/>
+            <polygon points="545,91 555,126 565,91" fill="#89B3E8"/>
+            <polygon points="590,105 600,140 610,105" fill="#FCD0D3"/>
+            <polygon points="635,91 645,126 655,91" fill="#89B3E8"/>
+            <polygon points="680,105 690,140 700,105" fill="#FCD0D3"/>
+            <polygon points="725,91 735,126 745,91" fill="#89B3E8"/>
+            <polygon points="770,105 780,140 790,105" fill="#FCD0D3"/>
+            <polygon points="815,91 825,126 835,91" fill="#89B3E8"/>
+            <polygon points="860,105 870,140 880,105" fill="#FCD0D3"/>
+            <polygon points="905,91 915,126 925,91" fill="#89B3E8"/>
+            <polygon points="950,107 960,142 970,107" fill="#FCD0D3"/>
+            <polygon points="995,90 1005,125 1015,90" fill="#89B3E8"/>
+          </g>
+
+          <rect x="150" y="140" width="12" height="12" fill="#FCD72C" rx="3"/>
+          <rect x="340" y="130" width="12" height="12" fill="#FCD0D3" rx="3"/>
+          <rect x="500" y="105" width="12" height="12" fill="#89B3E8" rx="3"/>
+          <rect x="720" y="115" width="12" height="12" fill="#FCD0D3" rx="3"/>
+          <rect x="900" y="140" width="12" height="12" fill="#FCD72C" rx="3"/>
+        </svg>
+        <div id="ribbons-text">Venaka aa background image lo unna andham mundu ee decoration lights em velugu nimpalekapothunnay kada teeseddammm..</div>
+        <button id="btn4">Next</button>
+      </div>
+
+      <div id="cake-frame" style="display: none;">
+        <div id="balloons-container" class="balloons"></div>
+        <div class="cake-container" id="cake-container">
+          <img id="cake-before" src="https://www.dropbox.com/scl/fi/wy0271hzzzezkkrz1g804/Screenshot_2025_08_30_22_55_38_85_965bbf4d18d205f782c6b8409c5773a42.jpg?rlkey=tfovyquen1h8ccotk5sr9ssbv&st=bcrkspj4&dl=1" alt="cake-before">
+          <video id="cake-animation" src="https://www.dropbox.com/scl/fi/j64rycaml8j62xgozk2zy/Record_2025_08_30_22_49_02_948cd9899890cbd5c2798760b2b953776.mp4?rlkey=m5ju0t1vg7kru6hr58kabhy3d&st=98j8kr92&dl=1" muted style="display: none;"></video>
+          <img id="cake-after" src="https://www.dropbox.com/scl/fi/wz9rnqjxka9medpggo2ah/Screenshot_2025_08_30_22_56_07_65_965bbf4d18d205f782c6b8409c5773a42.jpg?rlkey=j6zhwbmu96kazzwf5bas8684r&st=egks7iqa&dl=1" alt="cake-after" style="display: none;"/>
+        </div>
+        <div id="balloon-counter">Pop every balloon by clicking on it..</div>
+        <button id="blow-btn" style="display: none; position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); font-size: 1.5em; padding: 10px 40px; z-index: 25;">Blow the candles</button>
+        <button id="cut-cake-btn" style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 1.5em; padding: 10px 40px; z-index: 25;">Cut the cake</button>
+      </div>
+
+      <div class="confetti-container" id="confetti-container" style="display: none;"></div>
+
+      <div class="final-text" id="final-text">Happy Birthday Madamm garuu.. Vache samvatsaram lo nenu Meeku Elanti ibbandi kalginchakoodadu ani korukuntunna... Alage last year anthatlo nen emaina tappulu chesina pedda manasu tho chinna pilladni kshamincheyyandii 😅</div>
+    </div>
+
+    <audio id="applause-audio" src="https://www.soundjay.com/human/applause-8.mp3" preload="auto"></audio>
+
+    <script>
+      const container = document.getElementById('container');
+      const frame1 = document.getElementById('frame1');
+      const frame2 = document.getElementById('frame2');
+      const frame3 = document.getElementById('frame3');
+      const ribbonsContainer = document.getElementById('ribbons-container');
+      const cakeFrame = document.getElementById('cake-frame');
+      
+      const btn1 = document.getElementById('btn1');
+      const btn2 = document.getElementById('btn2');
+      const btn3 = document.getElementById('btn3');
+      const btn4 = document.getElementById('btn4');
+
+      const bulbsContainer = document.getElementById('bulbs-container');
+      const balloonsContainer = document.getElementById('balloons-container');
+      const cakeContainer = document.getElementById('cake-container');
+
+      const cakeBeforeImg = document.getElementById('cake-before');
+      const cakeAnimationVideo = document.getElementById('cake-animation');
+      const cakeAfterImg = document.getElementById('cake-after');
+
+      const blowBtn = document.getElementById('blow-btn');
+      const cutCakeBtn = document.getElementById('cut-cake-btn');
+      const confettiContainer = document.getElementById('confetti-container');
+      const finalText = document.getElementById('final-text')
+      const applauseAudio = document.getElementById('applause-audio');
+
+      const balloonCounter = document.getElementById('balloon-counter');
+
+      let balloonsPopped = 0;
+      const totalBalloons = 21;
+
+      function showBulb(){
+        bulbsContainer.classList.add('visible');
+      }
+
+      btn1.onclick = () => {
+        frame1.style.display = 'none';
+        frame2.style.display = 'flex';
+      };
+
+      btn2.onclick = () => {
+        frame2.style.display = 'none';
+        frame3.style.display = 'flex';
+        container.classList.add('bright');
+        showBulb();
+      };
+
+      btn3.onclick = () => {
+        frame3.style.display = 'none';
+        ribbonsContainer.style.display = 'flex';
+        setTimeout(() => {
+          ribbonsContainer.classList.add('visible');
+        }, 10);
+      };
+
+      btn4.onclick = () => {
+        setTimeout (() => {
+          ribbonsContainer.style.display = 'none';
+          startBalloonCakeFrame();
+        }, 600);
+      };
+
+      function startBalloonCakeFrame(){
+        cakeFrame.style.display = 'block';
+        balloonsContainer.innerHTML = '';
+        balloonsPopped=0;
+        balloonCounter.textContent = 'Pop the balloons by clicking on it one after another';
+
+        cakeBeforeImg.style.display = 'block';
+        cakeAnimationVideo.style.display = 'none';
+        cakeAfterImg.style.display = 'none';
+
+        blowBtn.style.display = 'none';
+        cutCakeBtn.style.display = 'none';
+        finalText.classList.remove('visible');
+        confettiContainer.style.display = 'none';
+
+        const polarPositions = [
+	        {left: 100, top: 50},
+	        {left: 225, top: 50},
+	        {left: 350, top: 50},
+	        {left: 475, top: 50},
+	        {left: 600, top: 50},
+	        {left: 725, top: 50},
+	        {left: 850, top: 50},
+	        {left: 975, top: 50},
+	        {left: 1100, top: 50},
+	        {left: 100, top: 175},
+	        {left: 225, top: 175},
+	        {left: 350, top: 175},
+	        {left: 850, top: 175},
+	        {left: 975, top: 175},
+	        {left: 1100, top: 175},
+	        {left: 100, top: 300},
+	        {left: 225, top: 300},
+	        {left: 350, top: 300},
+	        {left: 850, top: 300},
+	        {left: 975, top: 300},
+	        {left: 1100, top: 300},
+        ];
+
+        polarPositions.forEach(({left,top}) => {
+          x = left;
+          y = top;
+
+          const balloon = document.createElement('div');
+          balloon.className = 'balloon';
+          balloon.style.left = `${x}px`;
+          balloon.style.top = `${y}px`;
+          const pastelColor = randomPastelColor();
+          balloon.style.background = `radial-gradient(circle at 20% 25%, ${pastelColor}, ${darkenColor(pastelColor, 60)})`;
+
+          balloon.addEventListener('click', () => popBalloon(balloon));
+
+          balloonsContainer.appendChild(balloon);
+        });
+      }
+
+      function popBalloon(balloon){
+        if(balloon.classList.contains('pop')) return;
+
+        balloon.classList.add('pop');
+        balloonsPopped++;
+
+        if(balloonsPopped < totalBalloons){
+          balloonCounter.textContent = `${balloonsPopped} year${balloonsPopped > 1 ? 's' : ''} crossed`;
+        } else{
+          balloonCounter.textContent = `${balloonsPopped} years old noww!!`;
+          blowBtn.style.display = 'block';
+          blowBtn.focus();
+        }
+      }
+
+      blowBtn.onclick = () => {
+        blowBtn.style.display = 'none';
+        cakeBeforeImg.style.display = 'none';
+        cakeAnimationVideo.style.display = 'block';
+        cakeAnimationVideo.play();
+
+        cakeAnimationVideo.onended = () => {
+          cakeAnimationVideo.style.display = 'none';
+          cakeAfterImg.style.display = 'block';
+          cutCakeBtn.style.display = 'block';
+          cutCakeBtn.focus();
+        };
+      };
+
+      cutCakeBtn.onclick = () => {
+        cutCakeBtn.style.display = 'none';
+        applauseAudio.currentTime = 0;
+        applauseAudio.play();
+        confettiContainer.style.display = 'block';
+        generateConfetti(80);
+        setTimeout(() => {
+          finalText.classList.add('visible');
+        }, 1000);
+      };
+
+      function randomPastelColor(){
+        const r = Math.floor(150 + Math.random() * 105);
+        const g = Math.floor(150 + Math.random() * 105);
+        const b = Math.floor(150 + Math.random() * 105);
+        return `rgb(${r},${g},${b})`;
+      }
+
+      function darkenColor(rgbStr, percent){
+        const vals = rgbStr.match(/\d+/g);
+        if(!vals) return rgbStr;
+        const r = Math.max(0,vals[0] - percent);
+        const g = Math.max(0, vals[1] - percent);
+        const b = Math.max(0, vals[2] - percent);
+        return `rgb(${r},${g},${b})`;
+      }
+
+      function generateConfetti(amount){
+        confettiContainer.innerHTML = '';
+        for(let i=0;i<amount;i++){
+          const confetti = document.createElement('div');
+          confetti.classList.add('confetti');
+          const colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
+          confetti.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+          confetti.style.left = Math.random() * window.innerWidth + 'px';
+          confetti.style.top = '-20px';
+          confetti.style.animationDuration = (3+Math.random() * 3) + 's';
+          confetti.style.animationDelay = (Math.random() * 2) + 's';
+          confetti.style.transform = `rotate(${Math.floor(Math.random() * 360)}deg)`;
+          confettiContainer.appendChild(confetti);
+        }
+        setTimeout(() => {
+          confettiContainer.style.display = 'none';
+          confettiContainer.innerHTML = '';
+        }, 7000);
+      }
+    </script>
+  </body>
+</html>
